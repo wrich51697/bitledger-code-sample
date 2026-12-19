@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- ========================================================================
+   index.html
+   Author: William Brian Richmond
+   Project: BitLedger Personal Code Sample
+   Description: Weekly bill entry and editing demonstration.
+============================================================================ -->
+
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BitLedger Personal | Bill Entry Demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.mjs"></script>
+</head>
+<body>
+    <!-- ========================================================================
+       1) Weekly Dashboard
+    ============================================================================ -->
+    <main>
+        <header>
+            <h1>BitLedger Personal</h1>
+            <p>Weekly bill demo · Fictional data · Resets on reload</p>
+        </header>
+        <section class="panel" aria-labelledby="weekly-title">
+            <div class="toolbar">
+                <div>
+                    <h2 id="weekly-title">Weekly bills</h2>
+                    <label for="week">Choose a date</label>
+                    <input id="week" type="date" min="0001-01-01" max="9999-12-31">
+                </div>
+                <button id="add" class="primary" type="button">Add bill</button>
+            </div>
+            <p id="range"></p>
+            <p id="empty" hidden>No bills are due this week.</p>
+            <ul id="bills" aria-label="Bills due this week"></ul>
+        </section>
+        <p id="status" role="status"></p>
+    </main>
+
+    <!-- ========================================================================
+       2) Bill editor
+    ============================================================================ -->
+    <dialog id="editor" aria-labelledby="editor-title">
+        <form id="bill-form" novalidate>
+            <h2 id="editor-title"></h2>
+            <p>Payee and due date are required.</p>
+            <label for="payee">Payee</label>
+            <input id="payee" required maxlength="100" aria-describedby="payee-error">
+            <p id="payee-error" class="error"></p>
+            <label for="dueDate">Due date</label>
+            <input id="dueDate" type="date" required aria-describedby="dueDate-error">
+            <p id="dueDate-error" class="error"></p>
+            <label for="amount">Amount (USD, optional)</label>
+            <input id="amount" inputmode="decimal" placeholder="0.00" aria-describedby="amount-help amount-error">
+            <p id="amount-help" class="hint">Leave blank if the amount is unknown.</p>
+            <p id="amount-error" class="error"></p>
+            <div class="actions">
+                <button id="cancel" type="button">Cancel</button>
+                <button class="primary" type="submit">Save bill</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- ========================================================================
+       3) Unsaved changes confirmation
+    ============================================================================ -->
+    <dialog id="discard-dialog" aria-labelledby="discard-title">
+        <h2 id="discard-title">Discard unsaved changes?</h2>
+        <p>Your saved bills will stay as they are.</p>
+        <form method="dialog" class="actions">
+            <button value="continue" autofocus>Continue editing</button>
+            <button value="discard">Discard changes</button>
+        </form>
+    </dialog>
+</body>
+</html>

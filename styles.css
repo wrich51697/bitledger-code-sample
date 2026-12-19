@@ -1,0 +1,74 @@
+/* ========================================================================
+   styles.css
+   Author: William Brian Richmond
+   Project: BitLedger Personal Code Sample
+   Description: Responsive layout and accessible form styling.
+============================================================================ */
+
+/* ========================================================================
+   1) Base styles
+============================================================================ */
+:root {
+    font: 17px/1.5 system-ui, sans-serif;
+    color: #172c2a;
+    background: #edf4f2;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100% - 2rem, 48rem); margin: 3rem auto; }
+header { margin-bottom: 1.5rem; }
+h1, h2, p { margin: 0 0 .65rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; }
+h2 { font-size: 1.4rem; }
+header p, .hint, li span { color: #435e59; }
+
+/* ========================================================================
+   2) Layout and dialogs
+============================================================================ */
+.panel, dialog {
+    border: 1px solid #a9c3bd;
+    border-radius: 1rem;
+    background: #fff;
+    padding: clamp(1rem, 4vw, 1.75rem);
+    color: inherit;
+}
+
+dialog { width: min(30rem, 100% - 2rem); }
+dialog::backdrop { background: #122c29aa; }
+.toolbar, .actions, li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+.actions { justify-content: flex-end; margin-top: 1rem; }
+
+/* ========================================================================
+   3) Form controls and feedback
+============================================================================ */
+label { display: block; font-weight: 600; }
+input, button {
+    font: inherit;
+    border: 1px solid #5e827b;
+    border-radius: .45rem;
+    padding: .5rem .7rem;
+}
+input { color: inherit; background: white; max-width: 100%; }
+#bill-form input { display: block; width: 100%; margin-bottom: .45rem; }
+button { color: #173c35; background: #e9f4ef; cursor: pointer; }
+.primary { color: #fff; background: #125753; }
+:focus-visible { outline: .18rem solid #1b6fa1; outline-offset: .15rem; }
+[aria-invalid="true"] { border-color: #9f2525; }
+.error { color: #9f2525; }
+.error:empty, ul:empty { display: none; }
+/* ========================================================================
+   4) Weekly bill list
+============================================================================ */
+#range { margin-top: 1rem; }
+#status { margin-top: .9rem; }
+ul { list-style: none; padding: 0; margin: 0; }
+li { border-top: 1px solid #cfdfd9; padding: .85rem 0; }
+li div { min-width: 0; overflow-wrap: anywhere; }
+li span { display: block; }
